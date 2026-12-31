@@ -152,7 +152,7 @@ export default function ProductDrawer({
                   <div className={styles.priceRow}>
                     {displayPrice !== null && (
                       <span className={styles.price}>
-                        ${displayPrice.toFixed(2)}
+                        ${Number(displayPrice).toFixed(2)}
                       </span>
                     )}
                     <span
