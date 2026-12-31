@@ -1,4 +1,4 @@
-name: Build and Push
+name: Build and Deploy
 on:
   push:
     branches: [main]
@@ -37,3 +37,12 @@ jobs:
             --build-arg NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_placeholder \
             -t $IMAGE .
           docker push $IMAGE
+
+      - name: Deploy to ECS
+        run: |
+          aws ecs update-service --cluster wh-cluster --service wh-api-service --force-new-deployment > /dev/null
+          aws ecs update-service --cluster wh-cluster --service wh-web-service --force-new-deployment > /dev/null
+
+      - name: Wait until services are stable
+        run: |
+          aws ecs wait services-stable --cluster wh-cluster --services wh-api-service wh-web-service
