@@ -1,0 +1,185 @@
+@import "styles/variables";
+@import "styles/mixins";
+
+.sidebar {
+  background: $card;
+  padding: $spacing-6;
+  border-radius: $radius;
+  border: 1px solid $border;
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+}
+
+.field {
+  margin-bottom: $spacing-6;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  label {
+    display: flex;
+    @include text-sm;
+    font-weight: $font-weight-semibold;
+    color: $foreground;
+    // margin-bottom: $spacing-3;
+    text-align: left;
+  }
+}
+
+.searchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: $spacing-3;
+  font-size: $font-size-base;
+  pointer-events: none;
+  z-index: 1;
+  color: $muted-foreground;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.searchInput {
+  @include input-base;
+  width: 100%;
+  padding-left: $spacing-9;
+}
+
+.checkboxList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2_5;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2_5;
+  cursor: pointer;
+  @include text-sm;
+  user-select: none;
+  min-height: $spacing-5;
+  font-weight: $font-weight-normal;
+  color: $foreground;
+  padding: $spacing-2 $spacing-2_5;
+  border-radius: $radius;
+  background-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  input[type="checkbox"] {
+    width: $spacing-4;
+    height: $spacing-4;
+    cursor: pointer;
+    accent-color: $primary;
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  span {
+    flex: 1;
+    font-weight: $font-weight-normal;
+    line-height: $line-height-normal;
+  }
+
+  &:hover {
+    background-color: $accent;
+    color: $accent-foreground;
+  }
+
+  input[type="checkbox"]:checked + span {
+    font-weight: $font-weight-medium;
+  }
+}
+
+.rangeWrap {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2_5;
+}
+
+.rangeLabels {
+  display: flex;
+  justify-content: space-between;
+  @include text-sm;
+  color: $foreground;
+  margin-bottom: $spacing-2;
+  font-weight: $font-weight-normal;
+}
+
+.rangePair {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2_5;
+}
+
+.rangePair input[type="range"] {
+  width: 100%;
+  height: $spacing-2_5;
+  border-radius: $spacing-0_5;
+  background: $border;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: $muted;
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: $spacing-4;
+    height: $spacing-4;
+    border-radius: 50%;
+    background: $primary;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+
+  &::-moz-range-thumb {
+    width: $spacing-4;
+    height: $spacing-4;
+    border-radius: 50%;
+    background: $primary;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+}
+
+.selectedPrice {
+  @include text-sm;
+  color: $foreground;
+  text-align: left;
+  padding: $spacing-1 0 0 0;
+  background: transparent;
+  font-weight: $font-weight-normal;
+}
+
+.field select {
+  @include input-base;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23111827' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right $spacing-3 center;
+  padding-right: $spacing-9;
+}

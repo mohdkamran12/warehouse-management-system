@@ -1,0 +1,173 @@
+@import "styles/variables";
+@import "styles/mixins";
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: $spacing-4;
+  opacity: 0;
+  animation: overlayFadeIn 0.15s ease-out forwards;
+  backdrop-filter: blur(4px);
+}
+
+.overlayClosing {
+  animation: overlayFadeOut 0.15s ease-in forwards;
+}
+
+.dialog {
+  background: $card;
+  border-radius: $radius;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: $shadow-xl;
+  transform: scale(0.95) translateY(10px);
+  opacity: 0;
+  animation: dialogSlideIn 0.2s ease-out 0.05s forwards;
+}
+
+.dialogClosing {
+  animation: dialogSlideOut 0.15s ease-in forwards;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlayFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dialogSlideIn {
+  from {
+    transform: scale(0.95) translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes dialogSlideOut {
+  from {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.95) translateY(10px);
+    opacity: 0;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-6;
+  border-bottom: 1px solid $border;
+
+  h2 {
+    margin: 0;
+    @include text-2xl;
+    font-weight: $font-weight-semibold;
+    color: $foreground;
+  }
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: $font-size-2xl;
+  color: $muted-foreground;
+  cursor: pointer;
+  padding: 0;
+  width: $spacing-8;
+  height: $spacing-8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-sm;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: $accent;
+  }
+}
+
+.content {
+  padding: $spacing-6;
+}
+
+.productInfo {
+  margin-bottom: $spacing-6;
+  padding-bottom: $spacing-6;
+  border-bottom: 1px solid $border;
+
+  h3 {
+    margin: 0 0 $spacing-2 0;
+    @include text-lg;
+    font-weight: $font-weight-semibold;
+    color: $foreground;
+  }
+
+  .amount {
+    margin: 0;
+    @include text-2xl;
+    font-weight: $font-weight-semibold;
+    color: $foreground;
+  }
+}
+
+.description {
+  @include text-base;
+  color: $muted-foreground;
+  margin-bottom: $spacing-6;
+  line-height: $line-height-relaxed;
+}
+
+.error {
+  color: $destructive;
+  @include text-sm;
+  margin-bottom: $spacing-4;
+  padding: $spacing-3;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: $radius-sm;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-4;
+  justify-content: flex-end;
+  margin-top: $spacing-6;
+  padding-top: $spacing-6;
+  border-top: 1px solid $border;
+}
+
+.cancelButton {
+  @include button-outline;
+}
+
+.submitButton {
+  @include button-primary;
+}

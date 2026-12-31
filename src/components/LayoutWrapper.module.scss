@@ -1,0 +1,21 @@
+@import "styles/variables";
+
+.headerContainer {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid $border;
+  box-shadow: $shadow-sm;
+}
+
+.headerInner {
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-6 0 $spacing-6;
+}
+
+.main {
+  min-height: 100vh;
+}

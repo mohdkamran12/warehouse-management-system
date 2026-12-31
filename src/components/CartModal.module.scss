@@ -1,0 +1,348 @@
+@import "styles/variables";
+@import "styles/mixins";
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  animation: fadeIn 0.15s ease-out forwards;
+}
+
+.overlayClosing {
+  animation: fadeOut 0.15s ease-in forwards;
+}
+
+.dialog {
+  background-color: $card;
+  border-radius: $radius-lg;
+  width: 90%;
+  max-width: 700px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  transform: scale(0.95) translateY(10px);
+  opacity: 0;
+  animation: slideIn 0.2s ease-out 0.05s forwards;
+}
+
+.dialogClosing {
+  animation: slideOut 0.15s ease-in forwards;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-5 $spacing-6;
+  border-bottom: 1px solid $border;
+
+  h2 {
+    @include text-xl;
+    font-weight: $font-weight-semibold;
+    margin: 0;
+    color: $foreground;
+  }
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  color: $muted-foreground;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: $foreground;
+  }
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-6;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.emptyCart {
+  text-align: center;
+  padding: $spacing-8 $spacing-4;
+  color: $muted-foreground;
+
+  p {
+    @include text-lg;
+    margin: 0;
+  }
+}
+
+.cartItems {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.cartItem {
+  display: grid;
+  grid-template-columns: 80px 1fr auto auto auto;
+  gap: $spacing-4;
+  align-items: center;
+  padding: $spacing-4;
+  background-color: $background;
+  border-radius: $radius-md;
+  border: 1px solid $border;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: $muted-foreground;
+  }
+}
+
+.itemImage {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: $radius-md;
+}
+
+.itemDetails {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-1;
+}
+
+.itemTitle {
+  @include text-base;
+  font-weight: $font-weight-medium;
+  margin: 0;
+  color: $foreground;
+}
+
+.itemPrice {
+  @include text-sm;
+  color: $muted-foreground;
+  margin: 0;
+}
+
+.itemQuantity {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  background-color: $card;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $spacing-1;
+}
+
+.quantityBtn {
+  background: none;
+  border: none;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  color: $foreground;
+  cursor: pointer;
+  border-radius: $radius-sm;
+  transition: background-color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background-color: $accent;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.quantity {
+  @include text-sm;
+  font-weight: $font-weight-medium;
+  min-width: 30px;
+  text-align: center;
+  color: $foreground;
+}
+
+.itemTotal {
+  @include text-base;
+  font-weight: $font-weight-semibold;
+  color: $foreground;
+  min-width: 80px;
+  text-align: right;
+}
+
+.removeBtn {
+  background: none;
+  border: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1;
+  color: $muted-foreground;
+  cursor: pointer;
+  border-radius: $radius-sm;
+  transition: all 0.15s ease;
+
+  &:hover:not(:disabled) {
+    color: $destructive;
+    background-color: rgba(239, 68, 68, 0.1);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.cartSummary {
+  border-top: 1px solid $border;
+  padding-top: $spacing-4;
+  margin-top: $spacing-2;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summaryLabel {
+  @include text-lg;
+  font-weight: $font-weight-semibold;
+  color: $foreground;
+}
+
+.summaryValue {
+  @include text-xl;
+  font-weight: $font-weight-bold;
+  color: $foreground;
+}
+
+.error {
+  padding: $spacing-3;
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: $radius-md;
+  color: $destructive;
+  @include text-sm;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-3;
+  padding-top: $spacing-4;
+  border-top: 1px solid $border;
+}
+
+.cancelButton {
+  @include button-outline;
+  flex: 1;
+}
+
+.submitButton {
+  @include button-primary;
+  flex: 1;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: scale(0.95) translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.95) translateY(10px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .dialog {
+    width: 95%;
+    max-height: 95vh;
+  }
+
+  .cartItem {
+    grid-template-columns: 60px 1fr;
+    gap: $spacing-3;
+  }
+
+  .itemImage {
+    width: 60px;
+    height: 60px;
+  }
+
+  .itemQuantity {
+    grid-column: 2;
+  }
+
+  .itemTotal {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .removeBtn {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+

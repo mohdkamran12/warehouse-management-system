@@ -1,0 +1,64 @@
+@import "styles/variables";
+@import "styles/mixins";
+
+.page {
+  min-height: 100vh;
+  background: $background;
+  padding: 0 $spacing-6 $spacing-6 $spacing-6;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 1700px;
+  margin: 0 auto;
+}
+
+.mainCard {
+  background-color: $card;
+  color: $card-foreground;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: $spacing-6;
+  width: 100%;
+}
+
+.contentWrapper {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  gap: $spacing-5;
+  align-items: start;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 4fr;
+  }
+}
+
+.productsSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-5;
+  background: $card;
+  padding: $spacing-6;
+  border-radius: $radius;
+  border: 1px solid $border;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.addBtn {
+  @include button-primary;
+}
+
+.plusIcon {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-light;
+  line-height: $line-height-none;
+}

@@ -1,0 +1,104 @@
+@import "styles/variables";
+@import "styles/mixins";
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $background;
+  padding: $spacing-5;
+}
+
+.container {
+  width: 100%;
+  max-width: 450px;
+}
+
+.loginCard {
+  @include card;
+  padding: $spacing-10;
+}
+
+.title {
+  @include text-3xl;
+  font-weight: $font-weight-semibold;
+  color: $foreground;
+  margin: 0 0 $spacing-2 0;
+  text-align: center;
+}
+
+.subtitle {
+  @include text-sm;
+  color: $muted-foreground;
+  text-align: center;
+  margin: 0 0 $spacing-8 0;
+}
+
+.errorMessage {
+  background: hsl(0, 100%, 97%);
+  color: $destructive;
+  padding: $spacing-3;
+  border-radius: $radius;
+  margin-bottom: $spacing-6;
+  @include text-sm;
+  text-align: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-5;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.formGroup label {
+  @include text-sm;
+  font-weight: $font-weight-semibold;
+  color: $foreground;
+}
+
+.input {
+  @include input-base;
+  padding: $spacing-3 $spacing-4;
+  @include text-base;
+  border: 1px solid $input;
+
+  &:focus {
+    outline: none;
+    border-color: $ring;
+    box-shadow: 0 0 0 2px hsla(222.2, 84%, 4.9%, 0.2);
+  }
+
+  &::placeholder {
+    color: $muted-foreground;
+  }
+}
+
+.fieldError {
+  color: $destructive;
+  @include text-sm;
+  margin-top: $spacing-1;
+}
+
+.submitButton {
+  @include button-primary;
+  padding: $spacing-3_5 $spacing-4;
+  @include text-base;
+  font-weight: $font-weight-semibold;
+  margin-top: $spacing-2;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

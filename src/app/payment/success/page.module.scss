@@ -1,0 +1,110 @@
+@import "styles/variables";
+@import "styles/mixins";
+
+.page {
+  min-height: 100vh;
+  background: $background;
+  padding: $spacing-6 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  margin: 0 auto;
+  max-width: 600px;
+  padding: 0 $spacing-4;
+}
+
+.loading {
+  text-align: center;
+  padding: $spacing-16 $spacing-5;
+  color: $muted-foreground;
+  @include text-base;
+}
+
+.success {
+  @include card;
+  padding: $spacing-10;
+  text-align: center;
+}
+
+.icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: hsl(142, 76%, 36%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: bold;
+  margin: 0 auto $spacing-6;
+}
+
+.success h1 {
+  @include text-3xl;
+  font-weight: $font-weight-semibold;
+  color: $foreground;
+  margin: 0 0 $spacing-4 0;
+}
+
+.success p {
+  @include text-base;
+  color: $muted-foreground;
+  margin: 0 0 $spacing-8 0;
+  line-height: $line-height-relaxed;
+}
+
+.error {
+  @include card;
+  padding: $spacing-10;
+  text-align: center;
+}
+
+.error .icon {
+  background: $destructive;
+}
+
+.error h1 {
+  @include text-3xl;
+  font-weight: $font-weight-semibold;
+  color: $destructive;
+  margin: 0 0 $spacing-4 0;
+}
+
+.error p {
+  @include text-base;
+  color: $muted-foreground;
+  margin: 0 0 $spacing-8 0;
+  line-height: $line-height-relaxed;
+}
+
+.errorMessage {
+  @include text-sm;
+  color: $destructive;
+  margin: $spacing-4 0;
+  padding: $spacing-3;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: $radius-sm;
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-4;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.button {
+  @include button-primary;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.buttonSecondary {
+  @include button-outline;
+  text-decoration: none;
+  display: inline-block;
+}

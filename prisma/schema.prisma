@@ -1,0 +1,144 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               Int      @id @default(autoincrement())
+  email            String   @unique
+  name             String?
+  password         String
+  stripeCustomerId String?  @unique
+  createdAt        DateTime @default(now())
+  orders           Order[]
+}
+
+enum ProductCategory {
+  Clothing
+  Shoes
+  Accessories
+  Electronics
+  Books
+  Home
+  Sports
+  Toys
+  Beauty
+  Other
+}
+
+enum Currency {
+  USD
+  EUR
+  GBP
+}
+
+model Product {
+  id           Int            @id @default(autoincrement())
+  title        String
+  description  String         @db.Text
+  image        String
+  category     ProductCategory
+  price        Decimal        @db.Decimal(10, 2)
+  currency     Currency       @default(USD)
+  availability Boolean        @default(true)
+  stockQuantity    Int        @default(0)
+  reservedQuantity Int        @default(0)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  orderItems   OrderItem[]
+}
+
+model StripeEvent {
+  id          String    @id // Stripe event.id
+  type        String
+  createdAt   DateTime  @default(now()) @map("created_at")
+  processedAt DateTime? @map("processed_at")
+
+  @@map("stripe_events")
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+  CANCELED
+  REFUNDED
+}
+
+model Order {
+  id                      Int         @id @default(autoincrement())
+  user                    User        @relation(fields: [userId], references: [id])
+  userId                  Int
+
+  idempotencyKey          String?     @unique
+  status                  OrderStatus @default(PENDING)
+  totalAmountCents        Int
+  currency                String
+
+  orderItems              OrderItem[]
+  payment                 Payment?
+
+  stripePaymentIntentId   String?     @unique
+  stripeCheckoutSessionId String?     @unique
+
+  createdAt               DateTime    @default(now())
+  paidAt                  DateTime?
+  refundedAt              DateTime?
+  updatedAt               DateTime    @updatedAt
+}
+
+model OrderItem {
+  id             Int     @id @default(autoincrement())
+  order          Order   @relation(fields: [orderId], references: [id])
+  orderId        Int
+
+  product        Product @relation(fields: [productId], references: [id])
+  productId      Int
+
+  quantity       Int
+  // snapshot of price & currency at time of order
+  unitPriceCents Int
+  currency       String
+}
+
+enum PaymentStatus {
+  REQUIRES_PAYMENT_METHOD
+  REQUIRES_ACTION
+  PROCESSING
+  SUCCEEDED
+  CANCELED
+}
+
+model Payment {
+  id                    Int           @id @default(autoincrement())
+  order                 Order         @relation(fields: [orderId], references: [id])
+  orderId               Int           @unique
+
+  stripePaymentIntentId String        @unique
+  stripeChargeId        String?       @unique
+
+  amountCents           Int
+  currency              String
+
+  status                PaymentStatus
+  rawStripeData         Json?
+
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+}
+
+model CheckoutAttempt {
+  id          Int      @id @default(autoincrement())
+  userId      Int?
+  ipAddress   String
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([ipAddress, createdAt])
+  @@map("checkout_attempts")
+}
+

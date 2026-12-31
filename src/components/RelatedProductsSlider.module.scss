@@ -1,0 +1,36 @@
+@import "styles/variables";
+@import "styles/mixins";
+
+.section {
+  margin-top: $spacing-12;
+}
+
+.title {
+  @include text-2xl;
+  font-weight: $font-weight-semibold;
+  color: $foreground;
+  margin: 0 0 $spacing-6 0;
+  letter-spacing: -0.02em;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-5;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.productItem {
+  width: 100%;
+}

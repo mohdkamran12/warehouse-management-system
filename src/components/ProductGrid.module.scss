@@ -1,0 +1,32 @@
+@import "styles/variables";
+@import "styles/mixins";
+
+.mainContent {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-4;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  height: fit-content;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: $spacing-16 $spacing-5;
+  color: $muted-foreground;
+  @include text-sm;
+}
