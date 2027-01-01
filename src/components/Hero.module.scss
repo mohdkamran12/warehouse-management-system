@@ -1,0 +1,33 @@
+.hero {
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding: 3rem 2.5rem 3.5rem;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0f4c5c;
+  color: #fff;
+
+  h1 {
+    margin: 0 0 0.75rem;
+    max-width: 18ch;
+    font-size: clamp(1.875rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1.125rem;
+    color: #cfe5ea;
+  }
+
+  /* packing-tape stripe */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 12px;
+    background: repeating-linear-gradient(-45deg, #fb8b24 0 16px, #0b3540 16px 32px);
+  }
+}
