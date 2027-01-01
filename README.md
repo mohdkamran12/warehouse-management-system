@@ -85,6 +85,9 @@ Region: `ap-southeast-2` (Sydney)
 
 ## 📸 Screenshots
 
+### 🏠 Homepage
+![Warehouse Homepage](./home-page.png)
+
 _Add your screenshots here: website, GitHub Actions run, ECS services, target groups and CloudFront._
 
 <!-- Example: ![Website](screenshots/website.png) -->
