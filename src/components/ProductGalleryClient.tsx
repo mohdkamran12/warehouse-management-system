@@ -5,6 +5,7 @@ import AddProductDialog from "@/components/AddProductDialog";
 import ProductFilters from "@/components/ProductFilters";
 import ProductGrid from "@/components/ProductGrid";
 import ProductDrawer from "@/components/ProductDrawer";
+import Hero from "@/components/Hero";
 import styles from "@/app/page.module.scss";
 
 // --- Types ----------------------------------------------------
@@ -179,6 +180,7 @@ export default function ProductGalleryClient({
 
   return (
     <>
+      <Hero />
       <div className={styles.mainCard}>
         <div className={styles.contentWrapper}>
           <ProductFilters
