@@ -1,101 +1,74 @@
-@import "styles/variables";
-@import "styles/mixins";
-
 .header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding-bottom: $spacing-5;
-  border-bottom: 1px solid $border;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: #fff;
+  border-bottom: 3px solid #0f4c5c;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  text-decoration: none;
-  cursor: pointer;
-  transition: opacity 0.15s ease;
-
-  &:hover {
-    opacity: 0.85;
-  }
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f4c5c;
 }
 
-.logoImage {
-  height: 32px;
-  width: auto;
-  object-fit: contain;
+.logoIcon {
+  font-size: 1.75rem;
+  color: #c2520a;
 }
 
 .headerActions {
   display: flex;
-  flex-direction: row;
-  gap: $spacing-3;
   align-items: center;
+  gap: 12px;
 }
 
-.iconBtn {
-  background: none;
-  border: none;
-  padding: $spacing-2;
+.cartBtn,
+.logoutBtn {
+  height: 42px;
+  border-radius: 10px;
   cursor: pointer;
-  color: $primary;
-  transition: opacity 0.15s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  &:hover {
-    opacity: 0.7;
-  }
-}
-
-.icon {
-  width: 22px;
-  height: 22px;
-  color: $primary;
+  font-weight: 600;
 }
 
 .cartBtn {
   position: relative;
-  background: none;
-  border: none;
-  padding: $spacing-2;
-  cursor: pointer;
-  color: $primary;
-  transition: opacity 0.15s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  &:hover {
-    opacity: 0.7;
-  }
+  width: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dde7ea;
+  background: #fff;
+  color: #0f4c5c;
 }
 
 .cartIcon {
-  width: 22px;
-  height: 22px;
-  color: $primary;
+  font-size: 1.25rem;
 }
 
 .cartBadge {
   position: absolute;
-  top: 0;
-  right: 0;
-  background-color: $destructive;
-  color: white;
-  border-radius: 50%;
-  width: 18px;
-  height: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: $font-weight-bold;
-  line-height: 1;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #c2520a;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 20px;
 }
 
 .logoutBtn {
-  @include button-outline;
+  padding: 0 18px;
+  border: 0;
+  background: #0f4c5c;
+  color: #fff;
+
+  &:hover {
+    background: #0b3540;
+  }
 }
